@@ -1,0 +1,9 @@
+catalog:
+  is-positive: ^1.0.0
+
+overrides:
+  # A `catalog:` override. The selector is scoped (`parent>child`) so it does
+  # not shadow the direct `is-positive: catalog:` dependency above. That keeps
+  # this reproduction focused on the one bug: the resolved value pnpm writes for
+  # this override into pnpm-lock.yaml#overrides must track the catalog.
+  'demo-parent>is-positive': 'catalog:'
